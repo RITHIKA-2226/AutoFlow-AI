@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoFlow AI – Self-Healing Workflow System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>AutoFlow AI <span class="badge">Self-Healing Workflow</span></h1>
+            <p>Autonomous task management, delay detection, and corrective multi-agent actions.</p>
+        </header>
+
+        <!-- New Agent Roles Section -->
+        <section class="card agent-roles">
+            <h2>🤖 System Architecture: Agent Roles</h2>
+            <div class="roles-grid">
+                <div class="role-item">
+                    <strong style="color: var(--success)">🟢 Extractor Agent</strong>
+                    <p>Extracts task details.</p>
+                </div>
+                <div class="role-item">
+                    <strong style="color: var(--primary)">🔵 Task Manager Agent</strong>
+                    <p>Manages tasks.</p>
+                </div>
+                <div class="role-item">
+                    <strong style="color: var(--warning)">🟡 Monitor Agent</strong>
+                    <p>Detects delays.</p>
+                </div>
+                <div class="role-item">
+                    <strong style="color: var(--danger)">🔴 Decision Agent</strong>
+                    <p>Takes actions.</p>
+                </div>
+                <div class="role-item">
+                    <strong style="color: var(--white)">⚪ Audit Agent</strong>
+                    <p>Logs everything.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard">
+            <!-- Left Column: Controls & Input Area -->
+            <div class="column control-panel">
+                <section class="card input-section">
+                    <h2>📥 Input Section</h2>
+                    <p class="subtitle">Enter unstructured task descriptions below</p>
+                    <textarea id="taskInput" rows="5" placeholder="Task: Optimize Database Queries&#10;Owner: Alex Morgan&#10;Deadline: Friday 5 PM"></textarea>
+                    <button id="submitBtn" class="primary-btn">Submit to System</button>
+                    
+                    <div class="separator"></div>
+                    
+                    <h2>⚡ System Controls</h2>
+                    <!-- Autonomous System Message added as requested -->
+                    <div class="info-banner">
+                        <em>"Monitor Agent continuously checks tasks and detects issues automatically"</em>
+                    </div>
+                    <button id="simulateBtn" class="danger-btn">Simulate Delay</button>
+                </section>
+
+                <section class="card agent-card extractor-agent">
+                    <h2>🟢 Extractor Agent Output</h2>
+                    <div id="extractorOutput" class="content-box">
+                        <em class="placeholder-text">Awaiting input...</em>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Middle Column: Main Task View & Decisions -->
+            <div class="column main-panel">
+                <section class="card agent-card manager-agent">
+                    <h2>🔵 Task Manager Agent</h2>
+                    <div class="table-container">
+                        <table id="taskTable">
+                            <thead>
+                                <tr>
+                                    <th>Task Name</th>
+                                    <th>Owner</th>
+                                    <th>Deadline</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="taskList">
+                                <!-- Dynamically injected tasks -->
+                            </tbody>
+                        </table>
+                        <div id="emptyTasks" class="placeholder-text empty-state">No tasks available in the system.</div>
+                    </div>
+                </section>
+
+                <div class="alerts-decisions-row">
+                    <section class="card agent-card monitor-agent">
+                        <h2>🟡 Monitor Agent Alerts</h2>
+                        <ul id="alertList" class="log-list empty">
+                            <li class="placeholder-li">No alerts triggered yet.</li>
+                        </ul>
+                    </section>
+                    <section class="card agent-card decision-agent">
+                        <h2>🔴 Decision Actions</h2>
+                        <ul id="decisionList" class="log-list empty">
+                            <li class="placeholder-li">No self-healing actions taken yet.</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Right Column: Audit Logs -->
+            <div class="column audit-panel">
+                <section class="card agent-card audit-agent">
+                    <h2>⚪ Audit Trail (Logs)</h2>
+                    <div class="audit-container">
+                        <ul id="auditList" class="timeline">
+                            <!-- Dynamically injected timeline items -->
+                        </ul>
+                        <div id="emptyAudit" class="placeholder-text empty-state" style="margin-top: 20px;">No system activity logged.</div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
